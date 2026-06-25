@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1 English Test</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --card: #1c2330;
+      --border: #2d3748;
+      --accent: #58a6ff;
+      --accent-glow: rgba(88, 166, 255, 0.15);
+      --green: #3fb950;
+      --green-glow: rgba(63, 185, 80, 0.15);
+      --red: #f85149;
+      --red-glow: rgba(248, 81, 73, 0.15);
+      --yellow: #d29922;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-muted: #484f58;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      width: 100%;
+      max-width: 780px;
+      padding: 40px 24px 0;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid rgba(88,166,255,0.3);
+      border-radius: 100px;
+      padding: 4px 14px;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    header h1 span { color: var(--accent); }
+
+    header p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+
+    /* ─── PROGRESS BAR ─── */
+    .progress-wrap {
+      width: 100%;
+      max-width: 780px;
+      padding: 0 24px;
+      margin-bottom: 8px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #a371f7);
+      border-radius: 99px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 0%;
+    }
+
+    /* ─── CARD ─── */
+    main {
+      width: 100%;
+      max-width: 780px;
+      padding: 12px 24px 60px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .question-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .question-text {
+      font-family: var(--font-display);
+      font-size: clamp(17px, 2.5vw, 21px);
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.45;
+      margin-bottom: 24px;
+    }
+
+    .question-text .blank {
+      display: inline-block;
+      min-width: 90px;
+      border-bottom: 2px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0 4px;
+      text-align: center;
+    }
+
+    /* ─── OPTIONS ─── */
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      cursor: pointer;
+      font-size: 15px;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    .option:disabled { cursor: default; }
+
+    .option.correct {
+      border-color: var(--green);
+      background: var(--green-glow);
+      color: var(--green);
+    }
+
+    .option.wrong {
+      border-color: var(--red);
+      background: var(--red-glow);
+      color: var(--red);
+    }
+
+    .option .opt-letter {
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      background: var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .option.correct .opt-letter { background: var(--green); color: #fff; }
+    .option.wrong .opt-letter { background: var(--red); color: #fff; }
+
+    /* ─── FEEDBACK ─── */
+    .feedback {
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.correct { background: var(--green-glow); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+    .feedback.wrong { background: var(--red-glow); color: #ffa0a0; border: 1px solid rgba(248,81,73,0.3); }
+
+    /* ─── NAV BUTTON ─── */
+    .btn-next {
+      display: none;
+      width: 100%;
+      padding: 15px;
+      background: var(--accent);
+      color: #0d1117;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      margin-top: 4px;
+    }
+
+    .btn-next:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-next:active { transform: scale(0.99); }
+    .btn-next.visible { display: block; }
+
+    /* ─── START SCREEN ─── */
+    .start-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .emoji-icon { font-size: 52px; margin-bottom: 20px; display: block; }
+
+    .start-card h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .start-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 400px;
+      margin: 0 auto 28px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .info-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 10px;
+    }
+
+    .info-cell .val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .info-cell .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-start {
+      display: inline-block;
+      padding: 14px 48px;
+      background: linear-gradient(135deg, var(--accent), #a371f7);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn-start:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    /* ─── RESULT SCREEN ─── */
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .score-ring {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 4px solid var(--border);
+    }
+
+    .score-ring svg {
+      position: absolute;
+      top: -4px; left: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      transform: rotate(-90deg);
+    }
+
+    .score-ring circle {
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+
+    .score-ring circle.bg { stroke: var(--border); }
+    .score-ring circle.fg { stroke: url(#scoreGrad); transition: stroke-dashoffset 1s ease; }
+
+    .score-number {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .result-card h2 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .result-card .verdict {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 400px;
+      margin: 0 auto 28px;
+    }
+
+    .result-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .breakdown-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 10px;
+    }
+
+    .breakdown-cell .bval {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .breakdown-cell .blbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-restart {
+      display: inline-block;
+      padding: 13px 40px;
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+      margin-top: 4px;
+    }
+
+    .btn-restart:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 500px) {
+      .options { grid-template-columns: 1fr; }
+      .info-grid, .result-breakdown { grid-template-columns: 1fr 1fr; }
+      .question-card { padding: 22px 18px; }
+      .start-card, .result-card { padding: 28px 18px; }
+    }
+
+    /* ─── REVIEW SECTION ─── */
+    .review-section {
+      margin-top: 28px;
+    }
+
+    .review-section-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 12px;
+      border: 1.5px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .review-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .review-ok::before  { background: var(--green); }
+    .review-fail::before { background: var(--red); }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .review-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      flex-shrink: 0;
+    }
+
+    .review-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .review-status {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .review-ok .review-status  { background: var(--green-glow); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+    .review-fail .review-status { background: var(--red-glow);   color: var(--red);   border: 1px solid rgba(248,81,73,0.3); }
+
+    .review-question {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .review-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .review-opt {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .review-opt.r-correct {
+      border-color: var(--green);
+      background: var(--green-glow);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .review-opt.r-wrong {
+      border-color: var(--red);
+      background: var(--red-glow);
+      color: var(--red);
+    }
+
+    .review-letter {
+      width: 22px; height: 22px;
+      border-radius: 5px;
+      background: var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .r-correct .review-letter { background: var(--green); color: #fff; }
+    .r-wrong   .review-letter { background: var(--red);   color: #fff; }
+
+    .r-icon {
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .review-expl {
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+    }
+
+    .expl-ok   { background: var(--green-glow); color: #7ee787; border: 1px solid rgba(63,185,80,0.2); }
+    .expl-fail { background: var(--red-glow);   color: #ffa0a0; border: 1px solid rgba(248,81,73,0.2); }
+
+    @media (max-width: 500px) {
+      .review-options { grid-template-columns: 1fr; }
+      .review-card { padding: 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">CEFR · Level A1</div>
+  <h1>English <span>Test</span></h1>
+  <p>Перевір свій рівень базової англійської — 20 запитань, охоплюють граматику, лексику та розуміння.</p>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-wrap" id="progressWrap" style="display:none;">
+  <div class="progress-meta">
+    <span id="progressLabel">Питання 1 з 20</span>
+    <span id="progressPct">0%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ── START ── -->
+  <div class="screen active" id="screenStart">
+    <div class="start-card">
+      <span class="emoji-icon">📝</span>
+      <h2>Готовий до тесту?</h2>
+      <p>Тест містить 20 запитань рівня A1. Вибери правильну відповідь — за кожну правильну ти отримаєш 1 бал.</p>
+      <div class="info-grid">
+        <div class="info-cell"><div class="val">20</div><div class="lbl">Питань</div></div>
+        <div class="info-cell"><div class="val">~10</div><div class="lbl">Хвилин</div></div>
+        <div class="info-cell"><div class="val">A1</div><div class="lbl">Рівень CEFR</div></div>
+      </div>
+      <button class="btn-start" onclick="startTest()">Почати тест →</button>
+    </div>
+  </div>
+
+  <!-- ── QUIZ ── -->
+  <div class="screen" id="screenQuiz">
+    <div class="question-card" id="questionCard">
+      <div class="question-tag" id="questionTag">Grammar · 1 / 20</div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <button class="btn-next" id="btnNext" onclick="nextQuestion()">Наступне питання →</button>
+  </div>
+
+  <!-- ── RESULT ── -->
+  <div class="screen" id="screenResult">
+    <div class="result-card">
+      <div class="score-ring" id="scoreRing">
+        <svg viewBox="0 0 148 148">
+          <defs>
+            <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#58a6ff"/>
+              <stop offset="100%" stop-color="#a371f7"/>
+            </linearGradient>
+          </defs>
+          <circle class="bg" cx="74" cy="74" r="65"/>
+          <circle class="fg" id="scoreCircle" cx="74" cy="74" r="65"
+            stroke-dasharray="408.4"
+            stroke-dashoffset="408.4"/>
+        </svg>
+        <div class="score-number" id="scoreNumber">0</div>
+        <div class="score-label">з 20</div>
+      </div>
+      <h2 id="resultTitle">Результат</h2>
+      <p class="verdict" id="resultVerdict"></p>
+      <div class="result-breakdown">
+        <div class="breakdown-cell">
+          <div class="bval" id="resCorrect" style="color:var(--green)">0</div>
+          <div class="blbl">Правильно</div>
+        </div>
+        <div class="breakdown-cell">
+          <div class="bval" id="resWrong" style="color:var(--red)">0</div>
+          <div class="blbl">Неправильно</div>
+        </div>
+        <div class="breakdown-cell">
+          <div class="bval" id="resPct" style="color:var(--accent)">0%</div>
+          <div class="blbl">Результат</div>
+        </div>
+      </div>
+      <button class="btn-restart" onclick="restartTest()">↺ Пройти ще раз</button>
+    </div>
+
+    <!-- REVIEW -->
+    <div class="review-section">
+      <div class="review-section-title">
+        <span>📋</span> Детальний розбір відповідей
+      </div>
+      <div id="reviewContainer"></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const questions = [
+  // — GRAMMAR —
+  {
+    tag: "Grammar",
+    text: "My name ___ Anna.",
+    options: ["is", "am", "are", "be"],
+    correct: 0,
+    explanation: "З займенником «my name» (3-я особа однини) дієслово «be» набуває форми <b>is</b>."
+  },
+  {
+    tag: "Grammar",
+    text: "___ you from Spain?",
+    options: ["Does", "Do", "Are", "Is"],
+    correct: 2,
+    explanation: "Загальне питання з «you» будується за допомогою <b>Are</b>."
+  },
+  {
+    tag: "Grammar",
+    text: "I have ___ apple and ___ orange.",
+    options: ["a / a", "an / an", "an / a", "a / an"],
+    correct: 2,
+    explanation: "Перед голосними звуками вживається <b>an</b>: «apple» починається на /æ/ → <b>an</b> apple; «orange» також → <b>an</b> orange."
+  },
+  {
+    tag: "Grammar",
+    text: "She ___ to school every day.",
+    options: ["go", "going", "goes", "gone"],
+    correct: 2,
+    explanation: "У Present Simple з «she» (3-я особа однини) до дієслова додається <b>-es</b>: <b>goes</b>."
+  },
+  {
+    tag: "Grammar",
+    text: "There ___ two chairs in the room.",
+    options: ["is", "are", "am", "be"],
+    correct: 1,
+    explanation: "Конструкція «there + be» узгоджується з іменником: «two chairs» — множина, тому <b>are</b>."
+  },
+  {
+    tag: "Grammar",
+    text: "They ___ watching TV now.",
+    options: ["is", "was", "are", "am"],
+    correct: 2,
+    explanation: "Present Continuous для «they» вимагає допоміжного дієслова <b>are</b>."
+  },
+  {
+    tag: "Grammar",
+    text: "I ___ like coffee.",
+    options: ["doesn't", "don't", "not", "no"],
+    correct: 1,
+    explanation: "Заперечення в Present Simple для «I» — <b>don't</b> (do not)."
+  },
+  {
+    tag: "Grammar",
+    text: "Where ___ you live?",
+    options: ["does", "are", "do", "is"],
+    correct: 2,
+    explanation: "Питальне речення з «you» у Present Simple: <b>do</b> you live?"
+  },
+  {
+    tag: "Grammar",
+    text: "He ___ a doctor.",
+    options: ["have", "has", "is", "are"],
+    correct: 2,
+    explanation: "Щоб сказати, ким є людина за професією, вживається «to be»: He <b>is</b> a doctor."
+  },
+  {
+    tag: "Grammar",
+    text: "Yesterday I ___ very tired.",
+    options: ["am", "was", "were", "is"],
+    correct: 1,
+    explanation: "«Yesterday» вказує на минулий час. З «I» Past Simple «to be» → <b>was</b>."
+  },
+
+  // — VOCABULARY —
+  {
+    tag: "Vocabulary",
+    text: "The opposite of «big» is:",
+    options: ["tall", "small", "heavy", "long"],
+    correct: 1,
+    explanation: "<b>Small</b> — маленький, протилежне до «big» (великий)."
+  },
+  {
+    tag: "Vocabulary",
+    text: "What colour is the sky on a clear day?",
+    options: ["green", "red", "blue", "yellow"],
+    correct: 2,
+    explanation: "У ясний день небо <b>blue</b> (блакитне/синє)."
+  },
+  {
+    tag: "Vocabulary",
+    text: "Which one is a fruit?",
+    options: ["carrot", "potato", "apple", "onion"],
+    correct: 2,
+    explanation: "<b>Apple</b> (яблуко) — фрукт. Морква, картопля та цибуля — овочі."
+  },
+  {
+    tag: "Vocabulary",
+    text: "«I study at a ___» — which word fits?",
+    options: ["hospital", "school", "bank", "airport"],
+    correct: 1,
+    explanation: "Навчаються у <b>school</b> (школі)."
+  },
+  {
+    tag: "Vocabulary",
+    text: "What do you call the meal in the morning?",
+    options: ["lunch", "dinner", "supper", "breakfast"],
+    correct: 3,
+    explanation: "Ранній прийом їжі — <b>breakfast</b> (сніданок)."
+  },
+  {
+    tag: "Vocabulary",
+    text: "Which number comes after «seven»?",
+    options: ["six", "nine", "eight", "ten"],
+    correct: 2,
+    explanation: "Після семи (7) йде <b>eight</b> (8)."
+  },
+  {
+    tag: "Vocabulary",
+    text: "«My mother's brother is my ___»",
+    options: ["cousin", "uncle", "nephew", "grandfather"],
+    correct: 1,
+    explanation: "Брат матері — це <b>uncle</b> (дядько)."
+  },
+
+  // — COMPREHENSION —
+  {
+    tag: "Comprehension",
+    text: "Tom says: «I work from nine to five». When does Tom finish work?",
+    options: ["9 o'clock", "12 o'clock", "5 o'clock", "7 o'clock"],
+    correct: 2,
+    explanation: "Том закінчує роботу о <b>5 o'clock</b> (п'ятій годині) — «to five»."
+  },
+  {
+    tag: "Comprehension",
+    text: "«There are three windows in my bedroom.» How many windows?",
+    options: ["1", "2", "3", "4"],
+    correct: 2,
+    explanation: "<b>Three</b> (три) вікна — безпосередньо сказано в реченні."
+  },
+  {
+    tag: "Comprehension",
+    text: "Anna: «I don't have a car. I always go to work by bus.» How does Anna travel?",
+    options: ["by car", "on foot", "by bus", "by train"],
+    correct: 2,
+    explanation: "Анна завжди їздить на роботу <b>by bus</b> (автобусом)."
+  },
+];
+
+// ── STATE ──
+let current = 0;
+let score = 0;
+let answered = false;
+let userAnswers = []; // stores index of chosen answer per question
+
+function startTest() {
+  current = 0; score = 0; answered = false; userAnswers = [];
+  showScreen("screenQuiz");
+  document.getElementById("progressWrap").style.display = "block";
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  answered = false;
+
+  // progress
+  const pct = Math.round((current / questions.length) * 100);
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressLabel").textContent = `Питання ${current + 1} з ${questions.length}`;
+  document.getElementById("progressPct").textContent = pct + "%";
+
+  // card
+  document.getElementById("questionTag").textContent = `${q.tag} · ${current + 1} / ${questions.length}`;
+  document.getElementById("questionText").innerHTML = q.text;
+
+  // options
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => selectAnswer(i, btn);
+    container.appendChild(btn);
+  });
+
+  // feedback + next
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+  fb.innerHTML = "";
+  const btnNext = document.getElementById("btnNext");
+  btnNext.classList.remove("visible");
+  btnNext.textContent = current === questions.length - 1 ? "Завершити тест ✓" : "Наступне питання →";
+}
+
+function selectAnswer(idx, btn) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[current];
+  userAnswers[current] = idx; // save user's choice
+  const allBtns = document.querySelectorAll(".option");
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById("feedback");
+  if (idx === q.correct) {
+    score++;
+    btn.classList.add("correct");
+    fb.className = "feedback correct show";
+    fb.innerHTML = "✓ Правильно! " + q.explanation;
+  } else {
+    btn.classList.add("wrong");
+    allBtns[q.correct].classList.add("correct");
+    fb.className = "feedback wrong show";
+    fb.innerHTML = `✗ Неправильно. Правильна відповідь: <b>${q.options[q.correct]}</b>. ${q.explanation}`;
+  }
+
+  document.getElementById("btnNext").classList.add("visible");
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById("progressFill").style.width = "100%";
+  document.getElementById("progressLabel").textContent = "Тест завершено";
+  document.getElementById("progressPct").textContent = "100%";
+
+  showScreen("screenResult");
+
+  const pct = Math.round((score / questions.length) * 100);
+  document.getElementById("scoreNumber").textContent = score;
+  document.getElementById("resCorrect").textContent = score;
+  document.getElementById("resWrong").textContent = questions.length - score;
+  document.getElementById("resPct").textContent = pct + "%";
+
+  // ring animation
+  const circumference = 408.4;
+  const offset = circumference - (pct / 100) * circumference;
+  setTimeout(() => {
+    document.getElementById("scoreCircle").style.strokeDashoffset = offset;
+  }, 100);
+
+  // verdict
+  let title, verdict;
+  if (pct >= 85) {
+    title = "🎉 Відмінно!";
+    verdict = "Твій рівень A1 підтверджено. Ти впевнено знаєш базову граматику та лексику. Можеш переходити до рівня A2!";
+  } else if (pct >= 60) {
+    title = "👍 Непогано!";
+    verdict = "Базові знання є, але є що підтягнути. Повтори теми, де допустив помилки, і спробуй знову.";
+  } else if (pct >= 40) {
+    title = "📖 Є куди рости";
+    verdict = "Деякі основи ти знаєш, але рівень A1 ще не досягнуто. Рекомендую повернутись до основ граматики.";
+  } else {
+    title = "💪 Починай з початку";
+    verdict = "Не засмучуйся — кожен починав з нуля! Почни з алфавіту, базових слів і дієслова «to be».";
+  }
+
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultVerdict").textContent = verdict;
+
+  // ── BUILD REVIEW ──
+  const letters = ["A", "B", "C", "D"];
+  const container = document.getElementById("reviewContainer");
+  container.innerHTML = "";
+
+  questions.forEach((q, qi) => {
+    const chosen = userAnswers[qi];
+    const isCorrect = chosen === q.correct;
+
+    const card = document.createElement("div");
+    card.className = "review-card " + (isCorrect ? "review-ok" : "review-fail");
+
+    // header
+    const hdr = document.createElement("div");
+    hdr.className = "review-header";
+    hdr.innerHTML = `
+      <span class="review-num">${qi + 1}</span>
+      <span class="review-tag">${q.tag}</span>
+      <span class="review-status">${isCorrect ? "✓ Правильно" : "✗ Неправильно"}</span>
+    `;
+    card.appendChild(hdr);
+
+    // question text
+    const qt = document.createElement("div");
+    qt.className = "review-question";
+    qt.innerHTML = q.text;
+    card.appendChild(qt);
+
+    // options
+    const opts = document.createElement("div");
+    opts.className = "review-options";
+    q.options.forEach((opt, oi) => {
+      const row = document.createElement("div");
+      let cls = "review-opt";
+      if (oi === q.correct) cls += " r-correct";
+      if (oi === chosen && !isCorrect) cls += " r-wrong";
+      row.className = cls;
+      row.innerHTML = `<span class="review-letter">${letters[oi]}</span>${opt}`;
+      if (oi === q.correct) row.innerHTML += ' <span class="r-icon">✓</span>';
+      if (oi === chosen && !isCorrect) row.innerHTML += ' <span class="r-icon">✗</span>';
+      opts.appendChild(row);
+    });
+    card.appendChild(opts);
+
+    // explanation
+    const expl = document.createElement("div");
+    expl.className = "review-expl " + (isCorrect ? "expl-ok" : "expl-fail");
+    expl.innerHTML = q.explanation;
+    card.appendChild(expl);
+
+    container.appendChild(card);
+  });
+}
+
+function restartTest() {
+  showScreen("screenStart");
+  document.getElementById("progressWrap").style.display = "none";
+  document.getElementById("progressFill").style.width = "0%";
+  document.getElementById("scoreCircle").style.strokeDashoffset = "408.4";
+}
+</script>
+</body>
+</html>
